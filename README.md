@@ -26,9 +26,15 @@ Expired published opportunities close automatically when the opportunity list or
 
 Run `.\.venv\Scripts\python.exe -m pytest -v`, `.\.venv\Scripts\ruff.exe check .`, `.\.venv\Scripts\ruff.exe format --check .`, and `.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run` to verify changes.
 
-## Contributors
+## Developer
 
-Sarah Abbas, Vaibhav Khandelwal, Anirudh Goel and Vinayak Arora are acknowledged as project team members. Git history reflects actual contributions.
+**Anirudh Goel**
+
+- Weighted skill-matching algorithm
+- Candidate ranking and recommendation system
+- Skill improvement analysis
+- Team skill-gap analysis
+- Test-driven development
 
 ## Design system
 
