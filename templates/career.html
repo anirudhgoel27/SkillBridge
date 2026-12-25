@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block breadcrumb %}Career Lab{% endblock %}
+{% block title %}{{ title }} · SkillBridge{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/career.css' %}">
+<section class="lab">
+  <header><small>SKILLBRIDGE / STUDENT TOOLS</small><h1>Career Lab</h1>
+    <p>Find a role, refine your portfolio and practise your pitch.</p></header>
+  <nav aria-label="Career tools">
+    {% for key,label in tools.items %}
+      <a href="?tool={{ key }}" {% if key == tool %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <article>
+    <h2>{{ title }}</h2>
+    {% if not options %}<p>No opportunities are open right now.</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% if tool == 'matches' %}
+        <p>70% weighted skill fit + 30% profile similarity. Without requirements only similarity is shown. These estimates are private to you.</p>
+        <button class="button">Compare my profile</button>
+      {% elif tool == 'coach' %}
+        <label>Ask about your skills and current openings
+          <textarea name="value" required maxlength="1500" placeholder="Which Python opportunities suit my projects and what should I practise?"></textarea>
+        </label>
+        <button class="button">Ask assistant</button>
+      {% elif options %}
+        {% if practice %}
+          <input type="hidden" name="target" value="{{ selected.pk }}">
+          <p>{{ selected.title }}</p>
+        {% else %}
+          <label>Target opportunity
+            <select name="target" required>
+              {% for op in options %}<option value="{{ op.pk }}" {% if op == selected %}selected{% endif %}>{{ op.title }} · {{ op.deadline }}</option>{% endfor %}
+            </select>
+          </label>
+        {% endif %}
+        {% if tool == 'resume' %}
+          <p>Checks the first five pages of your <a href="{% url 'profile_overview' %}">profile PDF</a>. Skill mentions do not verify proficiency.</p>
+          <button class="button">Review my résumé</button>
+        {% elif tool == 'github' %}
+          <label>Public GitHub username<input name="value" maxlength="39" required placeholder="octocat"></label>
+          <p>Sends the username to GitHub. Reviews metadata from up to 100 recently updated public repositories, excluding forks.</p>
+          <button class="button">Review portfolio</button>
+        {% elif practice %}
+          {% for pair in practice.history %}<details><summary>{{ pair.question }}</summary><p>{{ pair.answer }}</p></details>{% endfor %}
+          {% if practice.question %}
+            <input type="hidden" name="step" value="{{ practice.history|length }}">
+            <small>QUESTION {{ practice.history|length|add:1 }} / 3 · {% if practice.generated %}AI{% else %}Guided practice{% endif %}</small>
+            <label>{{ practice.question }}<textarea name="value" required maxlength="1500"></textarea></label>
+            <button class="button">Submit answer</button>
+          {% else %}
+            <h3>Practice feedback</h3>
+            {% if practice.feedback %}<div>{{ practice.feedback|linebreaksbr }}</div>
+            {% else %}<p>Basic writing tips · AI unavailable</p>{% for tip in practice.tips %}<p>{{ tip }}</p>{% endfor %}{% endif %}
+          {% endif %}
+          <button class="button button-secondary" name="restart" value="1" formnovalidate>Restart</button>
+        {% else %}<button class="button" name="restart" value="1">Start three questions</button>{% endif %}
+      {% endif %}
+    </form>
+    {% if summary %}<div class="report">{{ summary|linebreaksbr }}</div>{% endif %}
+    {% if output %}<h3>AI feedback</h3><div>{{ output|linebreaksbr }}</div>
+    {% elif summary and tool != 'coach' %}<small>No AI commentary generated.</small>{% endif %}
+    {% if method %}<p>Comparison method · {{ method }}</p>{% endif %}
+  </article>
+  {% for row in rows %}
+    <article>
+      <h3><a href="{% url 'opportunity_detail' row.item.pk %}">[{{ forloop.counter }}] {{ row.item.title }}</a></h3>
+      {% if tool == 'matches' %}<strong>{{ row.score }} / 100</strong> · Profile similarity {{ row.similarity }}%
+      {% else %}Question similarity {{ row.similarity }}%{% endif %}
+      · Skill fit {{ row.exact|default_if_none:"Unspecified" }}{% if row.exact != None %}%{% endif %}
+      <p>{{ row.item.description|truncatewords:34 }}</p>
+      <b>Skills below target</b> · {{ row.facts.gaps|join:", "|default:"None listed" }}
+    </article>
+  {% endfor %}
+  <p>AI uses Ollama on the Django server when enabled. Otherwise, basic tools remain available. Check suggestions against the original listings.</p>
+</section>
+{% endblock %}

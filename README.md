@@ -1,8 +1,14 @@
 # SkillBridge
 
-SkillBridge is a Django application for students to maintain academic profiles and for faculty to describe opportunities and their required skills. Sprint 1 includes student and faculty registration, authentication, student skills, projects and certifications, faculty opportunity management, and an administrator skill catalogue. Sprint 2 adds opportunity discovery, search and filters, exact weighted skill matching, fit explanations, student applications, and ranked applicant views for owning faculty. Sprint 3 adds application decisions and withdrawal, status history, recommendations, skill suggestions, notifications, team skill gaps, administrator reports and moderation, deadline closure and profile completeness. Sprint 3 is pending review and integration.
+**Individual portfolio edition by [Anirudh Goel](https://github.com/anirudhgoel27)**
 
-Registration collects an email address, but authentication currently uses a username and password, rather than the email-based login in the earlier plan. Faculty registration is direct and does not verify institutional affiliation. Administrators are created with `createsuperuser`, not through public registration. Desktop and mobile visual review remains outstanding.
+SkillBridge helps students find internships, research opportunities and academic projects based on their skills. Faculty can publish openings, review applications and identify skill gaps.
+
+## Career Lab
+
+Students can compare opportunities, review a résumé, explore public GitHub projects, ask questions about open roles and practise a three-question interview. The matching score combines weighted skill fit (70%) and profile similarity (30%) when a role lists requirements.
+
+See [Career Lab setup](CAREER_LAB.md) for local AI configuration and fallback behaviour.
 
 ## Local development on Windows
 
@@ -26,15 +32,6 @@ Expired published opportunities close automatically when the opportunity list or
 
 Run `.\.venv\Scripts\python.exe -m pytest -v`, `.\.venv\Scripts\ruff.exe check .`, `.\.venv\Scripts\ruff.exe format --check .`, and `.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run` to verify changes.
 
-## Developer
-
-**Anirudh Goel**
-
-- Weighted skill-matching algorithm
-- Candidate ranking and recommendation system
-- Skill improvement analysis
-- Team skill-gap analysis
-- Test-driven development
 
 ## Design system
 

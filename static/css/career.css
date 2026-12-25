@@ -1,0 +1,16 @@
+.lab {max-width:960px;margin:auto;line-height:1.65;overflow-wrap:anywhere;color:#344164}
+.lab header,.lab article {padding:clamp(18px,4vw,34px);border-radius:20px}
+.lab header {background:linear-gradient(115deg,#101c40,#4433a2);color:white}
+.lab header h1 {font-size:2rem;color:white;font-weight:750}
+.lab small {letter-spacing:.06em;font-weight:650}
+.lab nav {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.lab a {color:#5037b7;font-weight:650;text-decoration:underline}
+.lab nav a,.lab button {border-radius:10px;padding:10px 14px;text-decoration:none;background:#eceaff;cursor:pointer}
+.lab nav [aria-current],.lab button:not(.button-secondary) {background:#5236c3;color:white}
+.lab article {background:white;border:1px solid #dce2ef;margin:14px 0}
+.lab h2,.lab h3 {font-weight:750;font-size:1.2rem;margin-bottom:10px}
+.lab p,.lab label,.lab details {display:block;margin:12px 0}
+.lab input,.lab textarea,.lab select {display:block;width:100%;padding:12px;border:1px solid #adb5cd;border-radius:9px;margin-top:8px}
+.lab textarea {min-height:125px}
+.lab .report {padding:16px;background:#f2f6ff;border-radius:12px;margin:18px 0}
+.lab :focus-visible {outline:3px solid #8073eb;outline-offset:3px}

@@ -20,9 +20,11 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from accounts import views
+from accounts.career import career
 from accounts.forms import SkillBridgeAuthenticationForm
 
 urlpatterns = [
+    path("career/", career, name="career"),
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("register/", views.register, name="register"),

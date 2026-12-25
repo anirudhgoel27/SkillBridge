@@ -40,7 +40,7 @@ def display_name(filename):
     basename = ntpath.basename(str(filename).replace("/", "\\"))
     try:
         safe = get_valid_filename(basename)
-    except ValueError, SuspiciousFileOperation:
+    except (ValueError, SuspiciousFileOperation):
         safe = "resume.pdf"
     return safe[:200] or "resume.pdf"
 

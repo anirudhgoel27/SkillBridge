@@ -29,7 +29,7 @@ def test_local_runserver_serves_compiled_stylesheets():
                 with urlopen(f"http://127.0.0.1:{port}/", timeout=1) as response:
                     html = response.read().decode()
                 break
-            except URLError, TimeoutError:
+            except (URLError, TimeoutError):
                 if server.poll() is not None:
                     raise AssertionError("Development server exited before startup") from None
                 time.sleep(0.1)
