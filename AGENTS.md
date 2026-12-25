@@ -8,7 +8,7 @@ Keep main stable. Do not rewrite published history. Record only real collaborati
 
 ## Current sprint
 
-Maintain the Sprint 1–3 implementation and its genuine TDD history. The current work is post-Sprint-3 product experience refinement by Vaibhav; do not add or renumber user stories. Merge only after successful CI, required human review, and explicit approval.
+Maintain the Sprint 1–3 implementation and its genuine TDD history. The current work is post-Sprint-3 product experience refinement; do not add or renumber user stories. Merge only after successful CI, required human review, and explicit approval.
 
 ## Design system
 
